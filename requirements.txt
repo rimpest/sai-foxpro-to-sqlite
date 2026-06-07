@@ -1,0 +1,3 @@
+# Canonical deps live in pyproject.toml (use: uv pip install -e .)
+dbfread
+lxml

@@ -1,0 +1,24 @@
+[project]
+name = "sai-foxpro-to-sqlite"
+version = "1.0.0"
+description = "Lossless migration of the legacy SAi / alpha-erp Visual FoxPro database to SQLite, with reusable relationship catalog and CFDI normalization."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "dbfread>=2.0.7",
+    "lxml>=5.0",
+]
+
+[project.scripts]
+saimigrate = "saimigrate.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["saimigrate*"]
+
+[tool.setuptools.package-data]
+"*" = ["data/*.json"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"

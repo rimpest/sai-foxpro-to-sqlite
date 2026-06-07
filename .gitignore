@@ -1,0 +1,14 @@
+# Generated / company-specific output — never commit
+work/
+reports/
+sai_export/
+respaldo_sai/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
