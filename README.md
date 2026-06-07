@@ -1,21 +1,23 @@
-# SAi / alpha-erp → SQLite
+# SAI / alpha-erp → SQLite
 
-Migrate the legacy **SAi** (later **alpha erp**, by the Mexican vendor **Castelec**)
+Migrate the legacy **SAI** (later **alpha erp**, by the Mexican vendor **Castelec**)
 Visual FoxPro database into one clean, self-contained **SQLite** bundle — losslessly,
 with **relationships already discovered for you** and **CFDI invoices parsed and linked**.
 
-> If you run SAi / alpha erp and have a backup folder full of `Datos_*.zip`,
+> If you run SAI / alpha erp and have a backup folder full of `Datos_*.zip`,
 > `Índices_*.zip`, `Empresas_*.zip` and `ComprobantesCFDI_*.zip`, this tool turns it
 > into a queryable SQLite database in a few commands. **No prior FoxPro knowledge needed.**
 
 ## Why this exists
 
-The SAi FoxPro database **was never given foreign keys** — its container (`sai.dbc`)
+The SAI FoxPro database **was never given foreign keys** — its container (`sai.dbc`)
 declares *zero* relationships. So every previous attempt to make sense of it meant
 re-discovering, by hand, how 1,000+ tables relate. This project did that discovery once,
-**validated it against real data**, and ships the result. Because the SAi schema is
+**validated it against real data**, and ships the result. Because the SAI schema is
 identical across every company's install, **those relationships work for your data too** —
 you don't pay to re-derive them.
+
+This was done with a SAI Database from 2025
 
 See [`docs/FINDINGS.md`](docs/FINDINGS.md) for everything we learned (and why), so you
 never have to reverse-engineer this format again.
@@ -67,7 +69,7 @@ relationships a couple minutes, CFDI depends on invoice count.
 ## Querying the result
 
 ```sql
--- tables keep their original SAi names (PRODUCTO, COMPRAPC, SRVORDC, ...)
+-- tables keep their original SAI names (PRODUCTO, COMPRAPC, SRVORDC, ...)
 SELECT * FROM PRODUCTO LIMIT 10;
 
 -- which relationships hold on your data?
@@ -100,7 +102,7 @@ if you ever want to extend it.
 
 ## Documentation
 
-- [`docs/FINDINGS.md`](docs/FINDINGS.md) — the hard-won facts about the SAi FoxPro format.
+- [`docs/FINDINGS.md`](docs/FINDINGS.md) — the hard-won facts about the SAI FoxPro format.
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — pipeline stages, modules, data model.
 - [`docs/RELATIONSHIPS.md`](docs/RELATIONSHIPS.md) — how relationships were discovered & how the catalog works.
 - [`docs/CFDI.md`](docs/CFDI.md) — CFDI parsing, the normalized schema, and linking.
@@ -110,6 +112,19 @@ if you ever want to extend it.
 Company data. The repo ships only code + the schema-level relationship catalog
 (table/column names). Your `respaldo_sai/`, the generated `sai_export/`, `work/` and
 `reports/` are git-ignored.
+
+## Did this help you? Please reach out 🙏
+
+If you used this code — even just to poke at your own SAI / alpha erp data — **I'd genuinely
+love to hear from you.** Not for money, not for credit. I had a genuinely rough time getting
+my data out of this ERP and dealing with the vendor, and I built this so the next person
+wouldn't have to suffer the same way.
+
+So if you found this: drop me a line at **rafael@marro.mx**. Tell me whether your migration
+went smoothly or whether you hit the same walls I did, what company/context you're coming
+from, anything at all. Mostly I just want to know **I wasn't alone with this**, that other
+companies are getting their data free and moving forward too. A one-line email would honestly
+make my week.
 
 ## License
 
